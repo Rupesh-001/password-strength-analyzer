@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Password Strength Analyzer</h1>
+
+    <form method="POST">
+        <div class="password-box">
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="button" class="small-btn"
+                    onclick="togglePassword()">
+                👁
+            </button>
+        </div>
+
+        <div class="strength-container">
+            <div id="strength-bar"></div>
+        </div>
+        <p id="strength-text"></p>
+
+        <button type="button"
+                onclick="generatePassword()">
+            🔐 Generate Strong Password
+        </button>
+
+        <button type="button"
+                onclick="copyPassword()">
+            📋 Copy Password
+        </button>
+
+        <button type="submit">
+            Check Password
+        </button>
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        {% if strength %}
+        <h3>Password Strength: {{ strength }}</h3>
+        {% endif %}
+    </form>
+
+    <button type="button"
+            onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+</div>
+
+<script>
+const password = document.getElementById("password");
+const bar = document.getElementById("strength-bar");
+const text = document.getElementById("strength-text");
+
+// Show/Hide Password
+function togglePassword() {
+    password.type =
+        password.type === "password" ? "text" : "password";
+}
+
+// Generate Strong Password
+function generatePassword() {
+    const chars =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+    let generated = "";
+
+    for (let i = 0; i < 12; i++) {
+        generated += chars.charAt(
+            Math.floor(Math.random() * chars.length)
+        );
+    }
+
+    password.value = generated;
+    checkStrength();
+}
+
+// Copy Password
+function copyPassword() {
+    navigator.clipboard.writeText(password.value);
+    alert("Password copied!");
+}
+
+// Live Strength Meter
+password.addEventListener("input", checkStrength);
+
+function checkStrength() {
+    let pass = password.value;
+    let score = 0;
+
+    if (pass.length >= 8) score++;
+    if (/[A-Z]/.test(pass)) score++;
+    if (/[a-z]/.test(pass)) score++;
+    if (/[0-9]/.test(pass)) score++;
+    if (/[^A-Za-z0-9]/.test(pass)) score++;
+
+    if (score <= 2) {
+        bar.style.width = "33%";
+        bar.style.background = "red";
+        text.innerHTML = "Weak";
+    }
+    else if (score <= 4) {
+        bar.style.width = "66%";
+        bar.style.background = "orange";
+        text.innerHTML = "Medium";
+    }
+    else {
+        bar.style.width = "100%";
+        bar.style.background = "green";
+        text.innerHTML = "Strong";
+    }
+}
+
+// Dark Mode
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
