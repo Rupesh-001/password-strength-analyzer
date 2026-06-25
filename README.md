@@ -2,6 +2,9 @@
 
 A web-based Password Strength Analyzer developed using Flask, HTML, CSS, and JavaScript. The application evaluates password security based on length, complexity, and uniqueness, provides suggestions for improvement, and includes modern UI features such as a live strength meter, dark mode, and automatic password generation.
 
+## 🌐 Live Demo
+👉 https://password-strength-analyzer-ptxu.onrender.com
+
 ## ✨ Features
 
 * ✅ Password Length Validation
